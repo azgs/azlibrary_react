@@ -52,7 +52,7 @@ already asserts:
 |---|---|
 | Licence is `CC BY-SA 4.0` | `normalize-metadata-json`, which set it on all 23,003 rows and reached production |
 | No account needed | no access-rights or embargo field exists anywhere in the API; every documented read route is unauthenticated |
-| Formats | `json`, `csv`, `ReSciColl`, `geojson`, `xml`, from the metadata route's format handling |
+| Formats | `json`, `csv`, `ReSciColl`, `geojson`, from the metadata route's format handling. **Corrected 2026-12-02:** `xml` was listed too, but `/metadata` answers `format=xml` with 406; XML appears only in its error responses |
 | API address and shape | `data.azgs.arizona.edu`, versioned at `/api/v1`, CORS open to all origins |
 | Disclaimer and copyright | the footer's existing wording, linked rather than restated |
 | Scanned documents are not searchable | 8,936 of production's 20,639 documents hold an empty text vector |

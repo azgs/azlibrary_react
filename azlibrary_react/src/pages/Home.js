@@ -106,8 +106,16 @@ export default function Home() {
       urlParams.set("collection_group", "!ADMM")
     }
 
+    // q_mode only modifies q, and the API rejects it without one (400 "q_mode
+    // requires q"). Drop it when the search box is blank, so the switch left
+    // on while searching by other filters alone does not fail the request.
+    const hasQ = Boolean(params.q && filterInput(params.q));
+
     Object.keys(params).forEach(key => {
       const value = params[key];
+      if ("q_mode" === key && !hasQ) {
+        return;
+      }
       if (value) {
         urlParams.append(key, filterInput(value));
       }

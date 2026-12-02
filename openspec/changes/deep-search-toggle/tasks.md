@@ -129,3 +129,26 @@ Both variants driven in a browser against a local API carrying
       copied by hand from the same working tree with `.env` edited between
       runs, which is a sequence that is easy to get half-right — and getting
       it half-right means one site silently serves the other's bundle.
+
+## 5. Review follow-ups (2026-12-02)
+
+Made after #54, #55 and #56 merged into `ddm-dev`, before any production
+deploy.
+
+- [x] 5.1 **The switch with an empty search box returned an API error.**
+      `buildAndSubmitQuery` drops empty values, so with the switch on and the
+      box blank the request carried `q_mode=deep` and no `q`. The API answers
+      that with 400 "q_mode requires q", and the page showed
+      `AxiosError: Request failed with status code 400`. That happened to
+      anyone who ticked the switch and then searched on year, keyword or
+      another filter alone. `buildAndSubmitQuery` now leaves `q_mode` out
+      unless `q` holds a term after `filterInput`. A new scenario in
+      `collection-search-form` covers it. Page load, submit and paging all
+      pass through `buildAndSubmitQuery`, or start from the URL it built, so
+      a shared `?q_mode=deep` URL with no `q` is covered too.
+- [x] 5.2 **The contact link in both notices had no `mailto:`.** Task 1.8
+      turned the library notice back on, and the mining notice had always
+      shown. Both linked `href="azgs-info@arizona.edu"`, which the browser
+      resolved as a relative URL. Both now use
+      `mailto:azgs-info@arizona.edu`, without the `target="_blank"` the old
+      links had. No spec change: no spec describes the notice.

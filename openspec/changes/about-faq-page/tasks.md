@@ -127,3 +127,24 @@ made public, the sentence can widen again.
 Carry this forward: a link check on a page meant for the public means issuing
 the request, as an anonymous client. Private repositories and internal hosts
 look fine in the markup and fail only for the reader.
+
+## 8. Review follow-ups (2026-12-02)
+
+Made after #54, #55 and #56 merged into `ddm-dev`, before any production
+deploy.
+
+- [x] 8.1 **Dropped `format=xml`.** `/metadata` answers it with 406
+      "Unrecognized format: xml". The supported formats are `json`, `csv`,
+      `ReSciColl` and `geojson`. The spec's scenario requires the page to
+      name the formats the API can return, so the page was not meeting it.
+      The source table in design.md is corrected.
+- [x] 8.2 **`?help=html` is described as the same page as
+      `?help=swagger`.** The API's `swagger-api-docs` follow-up (API commit
+      `b1db9c3`) deleted the static `openapi.html` files, and `help=html` now
+      serves the live Swagger UI page. The old wording, "an older static
+      rendering", was no longer true.
+- [x] 8.3 **The search answer names the switch**, as section 4 asked for
+      once `ranked-search-box` merged.
+- [ ] 8.4 The link to the repository's issue tracker stays for now, by the
+      user's decision on 2026-12-02. Revisit if public issues are not being
+      watched.

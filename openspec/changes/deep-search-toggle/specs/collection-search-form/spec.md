@@ -39,3 +39,9 @@ filtering on a field.
 - **GIVEN** the switch is on
 - **WHEN** the reader clears the filters
 - **THEN** the checkbox returns to unchecked along with every other field
+
+#### Scenario: Switch on with an empty search box
+- **GIVEN** the switch is on
+- **WHEN** the form is submitted with the primary search box empty
+- **THEN** the request carries no reach parameter
+- **AND** the other filters run as they would with the switch off

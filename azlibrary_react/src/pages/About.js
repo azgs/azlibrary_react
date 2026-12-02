@@ -113,12 +113,12 @@ const About = () => {
             <li>
                 <a href={`${apiBase}/metadata?help=html`} target="_blank" rel="noopener noreferrer">
                     <code>?help=html</code>
-                </a> — an older static rendering, kept for anything that relies on it
+                </a> — the same page as <code>?help=swagger</code>, kept so older links still work
             </li>
         </ul>
         <p>
-            Responses come back as JSON by default. Add <code>format=csv</code>,
-            <code> format=geojson</code> or <code>format=xml</code> for the others, and
+            Responses come back as JSON by default. Add <code>format=csv</code> or
+            <code> format=geojson</code> for the others, and
             <code> format=ReSciColl</code> for the CSV variant that service expects.
         </p>
 
@@ -128,8 +128,9 @@ const About = () => {
             keywords, series and abstract — and orders results by how closely they match.
         </p>
         <p>
-            It can also reach into the text of the documents themselves, but only where that
-            text exists. A large proportion of the older collection is scanned images of
+            Turn on <i>Include document text in this search</i>, the switch under the
+            search box, and it also reaches into the text of the documents themselves, but
+            only where that text exists. A large proportion of the older collection is scanned images of
             printed pages, and those pages have no machine-readable text behind them. A
             document of that kind can be found by its catalogue record and not by anything
             printed inside it. If you are looking for a place or a name that would appear in
