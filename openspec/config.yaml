@@ -1,20 +1,49 @@
 schema: spec-driven
 
-# Project context (optional)
-# This is shown to AI when creating artifacts.
-# Add your tech stack, conventions, style guides, domain knowledge, etc.
-# Example:
-#   context: |
-#     Tech stack: TypeScript, React, Node.js
-#     We use conventional commits
-#     Domain: e-commerce platform
+# Project context, shown to AI when creating artifacts.
+# Merged on 2026-12-03 from the second OpenSpec root that used to live at
+# azlibrary_react/openspec/ (created with the GA4 migration, February 2026).
+context: |
+  Tech stack: JavaScript, React 18, React Router v6, Axios, Leaflet/React-Leaflet
+  UI Framework: Arizona Bootstrap (University of Arizona design system), pinned
+    to a Bootstrap 4 based commit; see the migrate-az-bootstrap-5 change
+  Build tool: Create React App (react-scripts)
+  Testing: Jest and React Testing Library are installed, but there are no test
+    files yet; changes have been verified by hand against the dev builds
+  Analytics: Google Analytics 4 (react-ga4)
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always include a "Non-goals" section
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Domain: Arizona Geological Survey (AZGS) digital library
+  - Search and browse geological collections/metadata
+  - Display geospatial data on interactive Leaflet maps
+  - Two site variants from one codebase, chosen at build time by REACT_APP_SITE:
+    the AZGS Library (azlibrary) and AZGS Mining Info (ADMM). Each deploy is
+    two builds.
+  - API integration with AZGS metadata API (REACT_APP_AZLIB_API_URL)
+
+  Architecture:
+  - Container/Presentation component pattern (components/container vs components/presentation)
+  - React Context (FormContext) for sharing search parameters across components
+  - Pages in src/pages/, reusable components in src/components/
+  - Functional components with React Hooks (useState, useEffect, useContext)
+
+  Conventions:
+  - PascalCase for component files and names
+  - CSS in single Style.css file
+  - Environment variables prefixed with REACT_APP_
+  - API calls made via centralized Axios instance (components/container/AzgsApi.js)
+
+# Per-artifact rules
+rules:
+  proposal:
+    - Consider impact on both AZGS Library and ADMM site variants
+    - Include accessibility considerations (University of Arizona standards)
+  tasks:
+    - Break tasks into chunks of max 2 hours
+    - Include testing tasks for new components
+  code:
+    - Follow container/presentation component pattern
+    - Use functional components with hooks, no class components
+    - Pass search terms to the API intact; escaping and validation belong to
+      the API, which is public and must not rely on the client. Client-side
+      filtering (filterInput) is not a security control (see the archived
+      ranked-search-box change)
