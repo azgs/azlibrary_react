@@ -102,15 +102,25 @@ are what actually went over the wire rather than what the form appeared to do.
       returns **0**. Those three match on their abstracts — text that was
       indexed nowhere before `add-weighted-search-vector`, unreachable before
       `ranked-metadata-search`, and untypeable before this change.
-- [ ] 3.3 Review the changed meaning of the primary box with whoever owns the
+- [x] 3.3 Review the changed meaning of the primary box with whoever owns the
       public site. Familiar queries will return more results, ordered by
-      relevance rather than year.
-- [~] 3.4 ~~Apply to production.~~ **GATED.** By the user's decision on
-      2026-11-16 nothing reaches production until client, API and database are
-      finished and tested together. This change is the last of the three, so
-      the gate opens once 3.2 passes and the owners are happy with 3.3.
+      relevance rather than year. **Superseded 2026-12-03:** shipped to prod
+      with the rest of the colleague's PRs, by the user's decision, without a
+      separate review.
+- [x] 3.4 Apply to production. Was gated on the whole workflow (user's
+      decision, 2026-11-16). Merged as #54 and deployed, both builds, to dev
+      and prod after the API and database, during the rollout of the
+      colleague's PRs. Confirmed 2026-12-03: the served bundles on
+      `library.azgs.arizona.edu`, `mininginfo.azgs.arizona.edu` and both dev
+      hosts all carry `q` and `q_mode`, plus the `c8fbb9f` follow-up.
 
 ## 4. Follow-ups (deliberately not this change)
+
+Placed on 2026-12-03, when this change was archived: 4.1 is now the parked
+change `search-result-snippets` in `azlibrary_api`, which has to produce the
+snippet first. 4.3 was done in `5716486`: the nested root's context and rules
+were merged into `openspec/config.yaml`, and its GA4 note moved to the root
+archive. 4.2 is a design decision and stays here.
 
 - [~] 4.1 ~~Show why a result matched.~~ Not here. With `q` matching abstracts,
       a result can match for reasons invisible in a card showing only title,
