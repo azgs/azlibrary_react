@@ -36,13 +36,23 @@ Run both builds locally — `REACT_APP_SITE=azlibrary` and `REACT_APP_SITE=ADMM`
 
 ## 3. Rollout
 
-- [ ] 3.1 Deploy both builds to the dev host alongside whatever else is
+- [x] 3.1 Deploy both builds to the dev host alongside whatever else is
       queued, and confirm the page on `dev.library.azgs.arizona.edu` and the
-      mining dev host.
+      mining dev host. Both dev bundles carry `/about` and the `c8fbb9f`
+      fixes (checked 2026-12-03).
 - [x] 3.2 Add the `/api/v1/docs` link once `swagger-api-docs` is deployed to
       the same host, and not before. Done 2026-11-17, after both were stacked
       on dev. **This reverses the dependency** — see section 6.
-- [ ] 3.3 Production is gated on the whole workflow.
+- [x] 3.3 Production is gated on the whole workflow. Merged as #55 and
+      deployed, both builds, to prod with `c8fbb9f` during the rollout of the
+      colleague's PRs. Confirmed 2026-12-03 from the served bundles:
+      `library.azgs.arizona.edu` and `mininginfo.azgs.arizona.edu` each carry
+      their own variant's text (only the mining bundle has "AZGS Mining Info
+      publishes…"), state `CC BY-SA 4.0`, and point at
+      `https://data.azgs.arizona.edu/api/v1`, so the API reference link is
+      `/api/v1/docs`, which serves Swagger UI. Every prod record carries
+      `CC BY-SA 4.0` (23,835 of 23,835), so the page's licence statement
+      matches the data.
 
 ## 4. Two decisions taken during implementation
 
@@ -145,6 +155,6 @@ deploy.
       rendering", was no longer true.
 - [x] 8.3 **The search answer names the switch**, as section 4 asked for
       once `ranked-search-box` merged.
-- [ ] 8.4 The link to the repository's issue tracker stays for now, by the
+- [x] 8.4 The link to the repository's issue tracker stays for now, by the
       user's decision on 2026-12-02. Revisit if public issues are not being
       watched.
