@@ -108,14 +108,23 @@ Both variants driven in a browser against a local API carrying
       This also picked up `0171501`, which restored `text` to the allowlist:
       `?text=uranium` on dev now narrows 1,780 collections to 545, where the
       previous bundles dropped the parameter.
-- [ ] 3.2 Review the new control with whoever owns the public site before it
-      goes further than dev.
-- [~] 3.3 ~~Apply to production.~~ **GATED.** By the user's decision on
-      2026-11-16 nothing reaches production until client, API and database are
-      finished and tested together. This change additionally requires
-      `deep-search-mode` in `azlibrary_api`.
+- [x] 3.2 Review the new control with whoever owns the public site before it
+      goes further than dev. **Superseded 2026-12-03:** shipped to prod with
+      the rest of the colleague's PRs, by the user's decision, without a
+      separate review.
+- [x] 3.3 Apply to production. Was gated on the whole workflow (user's
+      decision, 2026-11-16) and on `deep-search-mode`. Merged as part of #54
+      and deployed, both builds, to dev and prod with the section 5 fixes
+      (`c8fbb9f`) after the API and database. Confirmed 2026-12-03: the
+      served bundles on `library.azgs.arizona.edu`,
+      `mininginfo.azgs.arizona.edu` and both dev hosts carry `q_mode` and the
+      `c8fbb9f` `mailto:` notices.
 
 ## 4. Follow-ups (deliberately not this change)
+
+Placed on 2026-12-03, when this change was archived: 4.1 is the parked
+change `search-result-snippets` in `azlibrary_api`. 4.2 was done in
+`5716486`. 4.3 is the parked change `add-build-deploy-script` here.
 
 - [~] 4.1 ~~Show why a document result matched.~~ `ts_headline` snippets are
       the missing half of this feature — a document-tier result names a

@@ -7,7 +7,12 @@ TBD - created by archiving change fix-url-param-allowlist. Update Purpose after 
 
 ### Requirement: Search filter URL parameters SHALL be restricted to a defined allowlist
 
-When the `Home` page mounts, only URL query parameters whose keys appear in a fixed allowlist of recognized search-filter keys SHALL be copied into the application's search-parameter state and forwarded to the API. The allowlist SHALL match the set of input `name` attributes in `Search.js` (currently: `q`, `title`, `collection_group`, `mine_collection`, `mine_resource_id`, `text`, `year`, `author`, `keyword`, `series`, `file_type`, `latest`, `collection_id`). `text` is in the allowlist despite having no field in the form: full-text document search is an advanced capability reachable by constructing the URL directly..
+When the `Home` page mounts, only URL query parameters whose keys appear in a fixed allowlist of recognized search-filter keys SHALL be copied into the application's search-parameter state and forwarded to the API. The allowlist SHALL match the set of input `name` attributes in `Search.js` (currently: `q`, `q_mode`, `title`, `collection_group`, `mine_collection`, `mine_resource_id`, `text`, `year`, `author`, `keyword`, `series`, `file_type`, `latest`, `collection_id`). `text` is in the allowlist despite having no field in the form: full-text document search is an advanced capability reachable by constructing the URL directly.
+
+#### Scenario: URL contains the reach parameter
+- **WHEN** the page is loaded with `?q=uranium&q_mode=deep`
+- **THEN** the primary search field prefills with `uranium` and the reach checkbox is checked
+- **AND** the outbound `GET /metadata` request includes `q_mode=deep`
 
 #### Scenario: URL contains the ranked search parameter
 - **WHEN** the page is loaded with `?q=uranium`
