@@ -1,0 +1,186 @@
+## Context
+
+`SelectCollectionGroup.js` fetches `GET /dicts/collection_groups`, sorts by
+abbreviation, removes `ADMM` unless `REACT_APP_SITE` is `ADMM`, and renders one
+`<option value={abbrv}>` per group. It is also given the current value
+(`fieldValue`) by `Search.js`. The endpoint returns `collection_count` for every
+group unless `count=false` is passed; the API counts only public
+(`private = false`), non-removed, current (`superseded_by is null`)
+collections (`azlibrary_api` spec `dictionary-lookups`, "Collection-group
+counts"). `About.js` is one hand-written page with a library build and a mining
+build, which differ only in the `Holdings` component.
+
+Dev facts (a copy of prod taken 2026-12-16, 18 groups at that point, read only):
+exactly two groups have no public collections, `APIX` (18 records, none public)
+and `AZMR` (1 record). The smallest other groups were `GGIF` and `PEGC`, with 3
+each, and `AGS9`, with 7 public; patch 19 of `consolidate-collection-groups`
+merges those three into other groups, so after it the About list has 13 groups,
+not 16, and the dropdown no longer offers them.
+
+## Goals / Non-Goals
+
+**Goals:** a dropdown that offers only groups that can return results; an About
+page that matches the consolidated groups and the reviewed draft.
+**Non-Goals:** API or database change; counts in labels; changing the sort
+order; generating the About list from the API; editing the Word draft.
+
+## Decisions
+
+### D1. Hide on `collection_count`, no API change
+
+The count already exists and already means "public, current". Hide a group when
+its count is 0.
+
+### D2. Compare numerically; fail open
+
+The count comes from Postgres `count(*)`, a bigint, which pg-promise returns as
+a string, so `"0"` is truthy. Convert with `Number()` and hide only when the
+result is a finite number equal to 0. A missing field, `null`, or text that is
+not a number shows the group. Hiding on missing data would silently empty the
+dropdown if the API ever stopped returning the field, for example under
+`count=false`.
+
+### D3. The selected group always stays
+
+A link such as `?collection_group=APIX` still applies the filter. If the
+dropdown dropped `APIX`, the select would fall back to "--All Collections--"
+while the results stayed filtered, which looks like a bug. So a group is kept
+when `fieldValue` equals its abbreviation, whatever its count. One edge is left
+as it is: the library build still removes `ADMM` even when selected, which is
+today's behaviour and out of scope.
+
+### D4. The dropdown only; the API is untouched
+
+A hidden group's abbreviation is still accepted by `GET /metadata`. Nothing here
+removes a group or a record, and counts are not shown to visitors.
+
+### D5. Sort order is not changed
+
+The dropdown still sorts by abbreviation. With the consolidation, `AGCR`,
+`AGDM`, `NEWS`, `OUTR` and `USBM` interleave with older codes and sorting by name
+may read better. Recorded as an optional follow-up, not done here.
+
+### D6. The collections list is hand-written, by the user's choice
+
+The alternative was to render it from `/dicts/collection_groups`, which could not
+go stale. The user chose a hand-written list because the draft's Series and
+Status fields have no database home and the wording is editorial. The cost is
+real and known: this is the **second** time the list has gone stale (the draft
+was written before the consolidation). Tasks 4.1 and 4.2 keep that cost visible.
+
+### D7. Which groups the list shows
+
+The 13 groups that have public collections once patches 18 and 19 have run:
+`AOFR`, `AGSB`, `ADGM`, `AGDM`, `AGCR`, `AGSP`, `AGDI`, `NEWS`, `OUTR`, `OGPB`,
+`ADMM`, `USBM`, `SSGD`. The user's finished draft (2026-12-16) lists **12** of
+them as entries, in the order `OFR` (`AOFR`), Bulletins, `ADGM`, `AGDM`, `AGCR`,
+`AGSP`, `AGDI`, `NEWS`, `OUTR`, `OGPB`, `USBM`, `SSGD`, and describes `ADMM` in
+its own section on the difference between the library and mining sites. The page
+follows the draft. `AGS9`, `PEGC` and `GGIF` are gone because patch 19 merges
+them away. `AZMR` and `APIX` are **omitted**, for consistency with the dropdown
+and as the draft has them (**decided**: the draft no longer lists them).
+
+### D8. Merged groups may say what they absorbed
+
+**Decided 2026-12-16:** the user does not mind that some entries leave the
+earlier names out (`NEWS`, `OUTR`), so the spec makes it optional. The finished
+draft names them for `AGDM`, `AGCR` and `USBM`. The table is what is known, for
+anyone who wants to add them:
+
+| Entry | Now also holds what was |
+| --- | --- |
+| `AGCR` Contributed Reports | Contributed Maps (`AGCM`), Miscellaneous Maps (`AGMM`), the Troy L. Péwé environmental geology collection (`PEGC`), the Geologic Investigation Folio (`GGIF`) |
+| `AGSP` Special Papers | Special Paper 9 (`AGS9`), the 2012 Industrial Minerals Forum volume |
+| `AGDM` Digital Maps | the Map Series (`AGMS`) |
+| `NEWS` News | Arizona Geology Magazine (`GMAG`), Fieldnotes Newsletters (`AGFN`) |
+| `OUTR` Outreach Publications | Poster Publications (`PPPP`), Down-To-Earth Series (`DTES`), Circulars (`AGSC`) |
+| `USBM` U.S. Bureau of Mines | Information Circulars (`BMIC`), Reports of Investigations (`BMRI`) |
+
+The old names appear in the entry's text so people who know them can find the
+material, but never as an ID code of their own.
+
+### D9. Fields without a value are not shown
+
+The draft has Series and Status for some groups and `[TBD]` for the rest, and
+nothing at all for the three new groups. These cannot be invented. The page shows
+a field only where a value exists (the spec's "A detail without a value is not
+shown"), so the page can ship with some entries showing fewer fields than
+others, and fill in later without a code change to the structure. What is missing
+is listed as inputs in `tasks.md`, section 1.
+
+For a merged group, Series and Status come from the series it absorbed, not a
+single value. From the draft: `AGCR` absorbs `CR-`, `CM-` (active) and `MM-`
+(legacy); `AGDM` absorbs `DM-` and `Map-` (legacy). From the database, `AGCR`
+also now holds records labelled `CM-12-B`, `CM-12-C` and `GI-Folio-1` and an
+unlabelled run from the Folio group, and `AGSP` holds records labelled "Special
+Paper #9" from both groups. Whether a merged group shows one combined value or
+none is the user's to say.
+
+### D10. How this is checked
+
+`react-scripts test` and Testing Library are installed, but there are **no test
+files** under `src` today. The filter rule is small and pure, so the plan is to
+put it in one exported function and unit-test it (D2's cases), which is the one
+piece of logic here that can silently go wrong. The About page has no logic, so
+it is checked by reading it on dev. The rest is a manual check on dev with the
+real API.
+
+## Draft problems found, to fix or confirm in the page
+
+- The Special Papers (`AGSP`) entry reuses the Bulletins description ("Bulletins
+  have undergone rigorous internal and external peer review…"). **Deferred by the
+  user (2026-12-16):** the overlap between the two groups is a real-world matter
+  being settled offline and can wait. The page ships the draft's text as it is
+  and this is revisited when that is settled.
+- The Geologic Investigation Folio (`GGIF`) entry describes one report (the
+  McDowell Mountains), not the series, and the Special Paper 9 (`AGS9`) naming
+  mismatch ("Special Paper #9" in the draft, "Special Paper 9" in the database).
+  Both are now **moot**: patch 19 merges those groups away and the entries go.
+  **Decided 2026-12-16:** the `AGSP` and `AGCR` entries stay as they are, with no
+  sentence about the Special Paper 9, Péwé and Folio material that patch 19 moves
+  in.
+- The draft's API hyperlinks (documentation, `?help=json`, `?help=swagger`) point
+  at `dev.data.azgs.arizona.edu`, although the visible text shows the production
+  host. The page must keep using `REACT_APP_AZLIB_API_URL` and not hard-code a
+  host. The draft also spells the mining address correctly now (a typo was fixed
+  on 2026-12-16).
+- The existing page tells visitors to turn on *Include document text in this
+  search*. The draft's version of that answer omits the switch. Keep the page's
+  sentence, since the spec says answers reflect what the system does.
+
+## Review comments, as decided
+
+The user's decisions of 2026-12-16 settle the comments that were open:
+
+1. **E. Broadman**, "or at least of the major ones?" (position lost in the
+   export): the finished draft no longer carries it; nothing to do.
+2. **J. Cook**, on the sentence "so you can confirm it for any individual item
+   rather than taking this page's word for it": not in the finished draft; nothing
+   to do.
+3. **J. Cook**, on the "Can I get at this from a script?" section: **kept.** The
+   user wants the public API advertised on the About page, so the comment is set
+   aside. The existing spec scenario "Programmatic access" stands.
+4. **J. Cook and spelling** ("catalog"): the user is indifferent, provided it is
+   consistent. **American spelling throughout** (license, catalog), which also
+   matches the University's usage. The finished draft already had its two
+   remaining British spellings changed to American on 2026-12-16 (tracked).
+
+## Risks / Trade-offs
+
+- **About text ahead of the database.** Naming the consolidated groups on a site
+  whose database still has the old ones would be wrong. Mitigated by the
+  sequencing rule below.
+- **A hand-written list goes stale.** Accepted (D6).
+- **A dropdown option vanishes when a group's last public item is withdrawn.**
+  Intended. A visitor with that group selected keeps seeing it (D3).
+
+## Sequencing and rollout
+
+1. All three changes are tested together on dev. Database patch 18 is already
+   applied there; **patch 19 is not**, and the About list and the dropdown
+   checks assume it, so patch 19 goes onto dev first. The API alias change and
+   these two need deploying.
+2. The **About change must not reach prod before `azlibrary_database` patches 18
+   and 19 do.** The dropdown change is harmless either way.
+3. Order on prod: API alias change, then database patches 18 and 19, then this
+   client change. No pull request for any of the three until the dev test is done.
