@@ -87,13 +87,47 @@
       applying 19 needs the user's fresh explicit go-ahead). Until then the
       dropdown and the About list cannot match.
       Done 2026-12-16: patch 19 is applied to `devazlib` (groups 18 to 15).
-- [ ] 5.2 On dev with the real API (the API alias change deployed there): the
+- [x] 5.2 On dev with the real API (the API alias change deployed there): the
       dropdown has no `APIX`, `AZMR`, `PEGC`, `GGIF` or `AGS9`, and does have the
       consolidated groups (`AGCR`, `AGDM`, `AGSP`, `NEWS`, `OUTR`, `USBM`).
-- [ ] 5.3 `?collection_group=APIX` still shows `APIX` selected and still filters.
-- [ ] 5.4 The About page shows the 12 listed entries and the library/mining
+      **Deployed to dev and checked 2026-12-16** (with the user's go-ahead),
+      on `azlibrary-t23`: `git fetch origin`, `git checkout
+      hide-empty-groups-update-about` (at `1bdaa6c`, a fast-forward from `ddm-dev`
+      at `c8fbb9f`; no dependency changes, so no `npm ci`); the library variant
+      built with `REACT_APP_SITE=azlibrary` (`main.99331447.js`) and the mining
+      variant with `REACT_APP_SITE=ADMM` (`main.0ac40ea8.js`), the setting passed on
+      the command line so `.env` was never edited. Each served folder was backed
+      up first (`html.bak-20261216` under `/var/www/azlibrary_react` and
+      `/var/www/mines_react`) and then synced with `sudo rsync`. Note for next
+      time: `rsync -a` copied the build folder's owner and mode onto the served
+      folder (`root:root` 775 became `ec2-user` 755); it was put back with
+      `chown root:root` and `chmod 775`, and the second site was synced with
+      `-rlt --no-perms --no-owner --no-group`, which does not change them.
+      Before: dev.library served `main.94801033.js` and both mining hosts
+      `main.abb74ba5.js`. After: `main.99331447.js` and `main.0ac40ea8.js`.
+      **Rollback:** `sudo rsync -a --delete html.bak-20261216/ html/` in each
+      folder, and `git checkout ddm-dev` for the source.
+      In the browser on `dev.library`, the Collection dropdown offers exactly 12
+      groups (`ADGM`, `AGCR`, `AGDI`, `AGDM`, `AGSB`, `AGSP`, `AOFR`, `NEWS`, `OGPB`,
+      `OUTR`, `SSGD`, `USBM`): no `APIX`, `AZMR`, `PEGC`, `GGIF`, `AGS9` or `ADMM`.
+      The mining build does not render this dropdown at all (it shows its own
+      `SelectMineCollection`, unchanged), so the `ADMM` rule is covered by the unit
+      tests only.
+- [x] 5.3 `?collection_group=APIX` still shows `APIX` selected and still filters.
+      Checked on `dev.library`: `?collection_group=APIX` shows "Airphoto indexes"
+      selected, the dropdown has 14 options (the 12, All and `APIX`), and the page
+      reports "Total collections returned: 0", so the filter is still applied.
+- [x] 5.4 The About page shows the 12 listed entries and the library/mining
       section on both builds, no retired
       group entry, and every link works.
+      Checked on `dev.library/about/` and `dev.mininginfo/about/`: 12 entries
+      on both; `Series:` on 8 and `Status:` on 12; no TBD or placeholder text; no
+      British spelling; no retired group as an entry; the library title is "About
+      the Arizona Geological Survey Library" and the mining title and holdings text
+      are unchanged; all API links use the dev API host. Link check from here: every
+      link on both pages returned 200 except the pre-existing University of Arizona
+      repository link, which answered 301 once and timed out once (the same address
+      returns 200 through `hdl.handle.net`).
 - [ ] 5.5 **No pull request for this change, `alias-retired-collection-groups`
       or `consolidate-collection-groups` until 5.2 to 5.4 pass on dev.**
 - [ ] 5.6 Production order: API alias change, then database patches 18 and 19,
