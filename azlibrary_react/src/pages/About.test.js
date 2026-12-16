@@ -29,6 +29,7 @@ function renderAbout(site) {
         act(() => { root.render(React.createElement(MemoryRouter, null, React.createElement(About))); });
         result = {
             container,
+            act,
             unmount: () => { act(() => root.unmount()); container.remove(); },
         };
     });
@@ -41,8 +42,7 @@ const entryNames = () => {
     const heading = screen.getByRole("heading", { name: "What is contained in the different collections?" });
     const names = [];
     for (let el = heading.nextElementSibling; el && el.tagName !== "H2"; el = el.nextElementSibling) {
-        const h3 = el.querySelector("h3");
-        if (h3) names.push(h3.textContent);
+        el.querySelectorAll("h3").forEach(h3 => names.push(h3.textContent));
     }
     return names;
 };
@@ -61,7 +61,10 @@ test("each current group is listed with its name and a description", () => {
         "U.S. Bureau of Mines",
         "Arizona Geological Survey Special Papers",
     ]));
-    expect(screen.getAllByText("Description:")).toHaveLength(12);
+    // Each entry is a card with a description paragraph.
+    const cards = document.querySelectorAll("#collections ~ ul .card");
+    expect(cards).toHaveLength(12);
+    cards.forEach(card => expect(card.querySelector(".card-text").textContent.trim().length).toBeGreaterThan(20));
 });
 
 // Scenario: Retired groups have no entry of their own
@@ -91,12 +94,11 @@ test("groups with no public collections are not listed", () => {
 test("a missing series or status shows no label, blank or placeholder", () => {
     const { container } = renderAbout(undefined);
     // Eight entries have a series, none of the four others does.
-    expect(screen.getAllByText("Series:")).toHaveLength(8);
-    expect(screen.getAllByText("Status:")).toHaveLength(12);
+    const badges = [...container.querySelectorAll(".card .badge")].map(b => b.textContent.trim());
+    expect(badges.filter(t => t.startsWith("Series:"))).toHaveLength(8);
+    expect(container.querySelectorAll(".card .badge .sr-only")).toHaveLength(12);
     expect(container.textContent).not.toMatch(/TBD|undefined|null|\[\]/);
-    for (const li of container.querySelectorAll("li")) {
-        expect(li.textContent.trim()).not.toMatch(/^(Series|Status):\s*$/);
-    }
+    for (const t of badges) expect(t).not.toMatch(/^(Series|Status):\s*$/);
 });
 
 // Scenario: Both builds
@@ -154,4 +156,72 @@ test("the page uses American spelling", () => {
 test("no development host appears in the page", () => {
     const { container } = renderAbout(undefined);
     expect(container.innerHTML).not.toMatch(/dev\.data|dev\.library/);
+});
+
+// ---- Layout and accessibility (jump list, cards, collapsible answers) ----
+const accordionButtons = () => [...document.querySelectorAll("button.about-acc-btn")];
+
+test("the jump list has one link per section and every link has a target", () => {
+    renderAbout(undefined);
+    const nav = screen.getByRole("navigation", { name: "On this page" });
+    const links = [...nav.querySelectorAll("a")];
+    expect(links).toHaveLength(12);
+    for (const a of links) {
+        const id = a.getAttribute("href").slice(1);
+        expect(document.getElementById(id)).not.toBeNull();
+    }
+});
+
+test("every section heading is a real heading and the page has one h1", () => {
+    renderAbout(undefined);
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
+    expect(screen.getAllByRole("heading", { level: 2 })).toHaveLength(12);
+    // Cards sit under the collections h2 as h3, so the outline has no skipped level.
+    expect(document.querySelectorAll("#collections ~ ul h3")).toHaveLength(12);
+});
+
+test("the practical answers start closed, are buttons inside headings, and report their state", () => {
+    renderAbout(undefined);
+    const buttons = accordionButtons();
+    expect(buttons).toHaveLength(8);
+    for (const b of buttons) {
+        expect(b.closest("h2")).not.toBeNull();
+        expect(b).toHaveAttribute("aria-expanded", "false");
+        const panel = document.getElementById(b.getAttribute("aria-controls"));
+        expect(panel).not.toBeNull();
+        expect(panel).toHaveAttribute("hidden");
+    }
+    // The introduction and the collections are never collapsed.
+    expect(screen.getByText(/AZGS publications can also be found in the/)).toBeVisible();
+});
+
+test("a button opens and closes its answer, and Open all answers opens every one", () => {
+    const { act } = renderAbout(undefined);
+    const [first] = accordionButtons();
+    act(() => { first.click(); });
+    expect(first).toHaveAttribute("aria-expanded", "true");
+    expect(document.getElementById(first.getAttribute("aria-controls"))).not.toHaveAttribute("hidden");
+    act(() => { first.click(); });
+    expect(first).toHaveAttribute("aria-expanded", "false");
+    act(() => { screen.getByRole("button", { name: "Open all answers" }).click(); });
+    expect(accordionButtons().every(b => b.getAttribute("aria-expanded") === "true")).toBe(true);
+    act(() => { screen.getByRole("button", { name: "Close all answers" }).click(); });
+    expect(accordionButtons().every(b => b.getAttribute("aria-expanded") === "false")).toBe(true);
+});
+
+test("a jump link to a closed answer opens it and moves focus to its heading", () => {
+    const { act } = renderAbout(undefined);
+    const link = screen.getByRole("link", { name: "Slow downloads" });
+    act(() => { link.click(); });
+    const heading = document.getElementById("download");
+    expect(heading.querySelector("button")).toHaveAttribute("aria-expanded", "true");
+    expect(document.activeElement).toBe(heading);
+});
+
+test("status is written out as text, never conveyed by colour alone", () => {
+    const { container } = renderAbout(undefined);
+    for (const badge of container.querySelectorAll(".card .badge .sr-only")) {
+        expect(badge.textContent).toBe("Status: ");
+        expect(badge.parentElement.textContent.trim()).toMatch(/^Status:\s+\S+/);
+    }
 });

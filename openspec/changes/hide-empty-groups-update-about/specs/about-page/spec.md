@@ -51,3 +51,24 @@ University of Arizona library.
 - **THEN** it says records are held by both the AZGS repository and the University of Arizona library
 - **AND** it says a permalink is a URL designed to stay the same over time
 - **AND** it says the information should be identical on both
+
+### Requirement: The About page SHALL be easy to scan and usable without a mouse or color vision
+
+The page SHALL give a visitor a way to reach a section directly, SHALL show each collection as its own block, and SHALL keep the longer practical answers collapsed until asked for, without hiding what most visitors come for (what the site is, who runs it, what the collections hold).
+
+#### Scenario: A visitor can jump to a section
+- **WHEN** the About page is shown
+- **THEN** a labelled "On this page" navigation offers a link to every section, and following a link to a collapsed answer opens it and moves keyboard focus to its heading
+
+#### Scenario: The practical answers are collapsible and say so
+- **WHEN** the About page is shown
+- **THEN** each collapsible answer is a button inside its heading that reports whether it is open, a control opens or closes them all, and every answer is shown when the page is printed
+
+#### Scenario: Collections are separate blocks
+- **WHEN** the About page is shown
+- **THEN** each collection appears as its own block under a heading one level below the collections heading, with the status and series shown only where there is a value
+
+#### Scenario: Nothing depends on color alone
+- **WHEN** a collection has a status
+- **THEN** the status is written out as text, and color only reinforces it
+

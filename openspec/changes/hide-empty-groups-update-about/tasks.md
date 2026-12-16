@@ -67,6 +67,12 @@
       `library.azgs.arizona.edu` and `mininginfo.azgs.arizona.edu` as the draft
       does (the two public sites); a test checks no `dev.data` or `dev.library` host
       appears.
+- [x] 3.6 Layout and accessibility pass (design D11): jump list, collection cards,
+      collapsible practical answers, print styles. Done 2026-12-16 on the branch,
+      not committed: `About.js`, `Style.css`, `About.test.js` (34 tests pass in 2
+      suites, ESLint clean, build compiles; checked at desktop and phone width in
+      a local static build, no sideways scrolling).
+
 ## 4. Keep the list honest
 
 - [x] 4.1 Add a short comment above the collections list saying which database
@@ -132,3 +138,7 @@
       or `consolidate-collection-groups` until 5.2 to 5.4 pass on dev.**
 - [ ] 5.6 Production order: API alias change, then database patches 18 and 19,
       then this change. The About text must not be live before both patches.
+- [ ] 5.7 Re-check the new layout on dev after deploy: tab through the page with
+      the keyboard only (focus ring visible on each accordion button and jump
+      link, Enter and Space open an answer, a `#download` link opens its answer),
+      read it once with a screen reader, and zoom the browser to 200% and 400%.

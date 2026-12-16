@@ -125,6 +125,14 @@ piece of logic here that can silently go wrong. The About page has no logic, so
 it is checked by reading it on dev. The rest is a manual check on dev with the
 real API.
 
+### D11. Page layout: jump list, cards, collapsible answers (2026-12-16)
+
+The user found the About page monotonous and hard to read, and asked that any fix be WCAG-aware. Added, with no wording changed: an "On this page" jump list; each collection as a card (name as an h3, a status badge and series tag, the description); and the eight practical answers (reuse, account, script, can't find, slow downloads, permalink, report, source) as collapsible sections. The first sections and the collections stay open, because most visitors come for those.
+
+WCAG decisions: the collapsible headings follow the WAI-ARIA accordion pattern (a real `button` inside the `h2`, `aria-expanded`, `aria-controls`), so heading navigation still works; the jump links open a closed answer and move focus to its heading (2.4.3), and the address bar is updated so the link can be shared; the status is written as text with the color only reinforcing it (1.4.1); badge and text contrast measured at 6.4:1 or better against the 4.5:1 minimum (1.4.3); buttons are at least 44px high (2.5.8); the focus ring is a 3px azurite outline (2.4.7); the heading levels do not skip (1.3.1); the list collapses to one column on a phone and nothing scrolls sideways (1.4.10); on paper every answer is shown. Cards drop the "Description:" label, since the text under a card title is plainly the description.
+
+Not checked: the focus ring was not seen on screen (the embedded browser pane does not give the page focus); a screen reader was not run. Both are on the dev check list.
+
 ## Draft problems found, to fix or confirm in the page
 
 - The Special Papers (`AGSP`) entry reuses the Bulletins description ("Bulletins

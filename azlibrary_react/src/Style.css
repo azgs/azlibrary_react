@@ -30,3 +30,66 @@ label {
     background-color: #e5d0ff;
     color: black;
  }
+
+/* About page: collection cards, jump list and the collapsible answers. */
+.about-jump-list {
+    column-gap: 2rem;
+}
+@media (min-width: 768px) {
+    .about-jump-list {
+        column-count: 2;
+    }
+}
+.about-jump-list li {
+    break-inside: avoid;
+}
+.about-jump-list a {
+    display: inline-block;
+    padding: 0.25rem 0;
+}
+.about-badge {
+    font-size: 0.875rem;
+    font-weight: 600;
+    padding: 0.35em 0.6em;
+}
+.about-acc {
+    border-top: 1px solid #9eabae;
+}
+.about-acc:last-of-type {
+    border-bottom: 1px solid #9eabae;
+}
+.about-acc-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 44px;
+    padding: 0.5rem 0.75rem;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    text-align: left;
+}
+.about-acc-btn:hover {
+    background-color: #e9ecef;
+}
+.about-acc-btn:focus {
+    outline: 3px solid #1e5288;
+    outline-offset: -3px;
+}
+.about-acc-icon {
+    margin-left: 1rem;
+    font-size: 1.5rem;
+    line-height: 1;
+}
+/* On paper every answer is shown, whether or not it was opened on screen. */
+@media print {
+    .about-panel[hidden] {
+        display: block !important;
+    }
+    .about-toggle-all,
+    .about-acc-icon {
+        display: none;
+    }
+}
