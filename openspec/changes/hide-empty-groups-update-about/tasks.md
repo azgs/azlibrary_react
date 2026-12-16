@@ -138,7 +138,23 @@
       or `consolidate-collection-groups` until 5.2 to 5.4 pass on dev.**
 - [ ] 5.6 Production order: API alias change, then database patches 18 and 19,
       then this change. The About text must not be live before both patches.
-- [ ] 5.7 Re-check the new layout on dev after deploy: tab through the page with
+- [ ] 5.7 Re-check the new layout on dev after deploy (deployed 2026-12-16, see 5.8): tab through the page with
       the keyboard only (focus ring visible on each accordion button and jump
       link, Enter and Space open an answer, a `#download` link opens its answer),
       read it once with a screen reader, and zoom the browser to 200% and 400%.
+- [x] 5.8 Redeployed the layout pass (`b758b7d`) to dev on 2026-12-16 with the
+      user's go-ahead, the same way as 5.2: fast-forward of the host checkout,
+      library build `main.80e1a29f.js`, mining build `main.6745d206.js`, backups
+      `html.bak-20261216b` in both served folders, synced with `sudo rsync -rlt
+      --no-perms --no-owner --no-group` (both folders stayed `root:root` 775, so
+      the earlier owner and mode problem did not recur). Rollback: `sudo rsync -a
+      --delete html.bak-20261216b/ html/` per site, then `git checkout ddm-dev`.
+      Checked in the browser pane on both sites: 12 jump links, 12 cards, 8
+      accordions all closed at start, the jump link to a closed answer opens it
+      and moves focus to its heading, Open/Close all work, no sideways scrolling,
+      mining title and holdings text unchanged, API links use the dev host.
+      Known gap: arriving at `/about/#download` from another page opens the
+      answer, but changing only the hash while already on the page (for example
+      typing it into the address bar) scrolls and focuses the heading without
+      opening it, because the page reads the hash once on load. A `hashchange`
+      listener would fix it; not done, not asked for.
