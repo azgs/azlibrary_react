@@ -186,3 +186,17 @@
       groups and the mining site still shows its own collection dropdown.
       Strip links are 32px high (AA passes; design D12 corrected). Still open:
       5.7 (focus ring, screen reader, 200% and 400% zoom).
+- [x] 5.10 Deployed the grey help card (`e9b06b2`) to dev on 2026-12-17 with the
+      user's go-ahead, the same way as 5.9: fast-forward of the host checkout,
+      library build `main.5feb7e65.js`, mining build `main.7962b47a.js`, backups
+      `html.bak-20261217b` in both served folders, synced with `sudo rsync -rlt
+      --no-perms --no-owner --no-group` (both folders stayed `root:root` 775).
+      Rollback: `sudo rsync -a --delete html.bak-20261217b/ html/` per site, then
+      `git checkout e81dec3`. Checked in the browser pane: on the library main
+      page the help strip is a rounded card in the same cool grey as the search
+      panel (`rgb(226, 233, 235)`, links 8.1:1); on the mining site it is the
+      same warm grey as its search panel (`rgb(244, 237, 229)`); the four links
+      are unchanged; a real click on "What is a permalink?" on the mining site
+      opens its answer with focus on the heading and the breadcrumb reading
+      About & Help. Still open: 5.7.
+
