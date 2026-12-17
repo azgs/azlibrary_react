@@ -199,4 +199,14 @@
       are unchanged; a real click on "What is a permalink?" on the mining site
       opens its answer with focus on the heading and the breadcrumb reading
       About & Help. Still open: 5.7.
+- [x] 5.11 Deployed the spacing fix (`4b0538a`) to dev on 2026-12-17 with the
+      user's go-ahead, the same way as 5.10: fast-forward of the host checkout,
+      library build `main.b2b9255f.js`, mining build `main.784a29eb.js`, backups
+      `html.bak-20261217c` in both served folders, synced with `sudo rsync -rlt
+      --no-perms --no-owner --no-group` (both folders stayed `root:root` 775).
+      Rollback: `sudo rsync -a --delete html.bak-20261217c/ html/` per site, then
+      `git checkout e9b06b2`. Checked in the browser pane: the help card now sits
+      16px below the Apply and Clear filters buttons on the library main page
+      (screenshot looked at) and on the mining site (measured), with the card
+      colors unchanged. Still open: 5.7.
 
