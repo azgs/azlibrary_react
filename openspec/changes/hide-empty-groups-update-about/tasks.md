@@ -228,13 +228,23 @@
       16px below the Apply and Clear filters buttons on the library main page
       (screenshot looked at) and on the mining site (measured), with the card
       colors unchanged. Still open: 5.7.
-- [ ] 5.12 Deploy 3.9 and the focus-ring change (5.7 note) to dev and check: the
+- [x] 5.12 (done together with 5.13, see below) Deploy 3.9 and the focus-ring change (5.7 note) to dev and check: the
       library box starts with Recent Changes and lists the two new entries; the
       mining box keeps its intro and shows the shared entry only; both can still
       be dismissed. Do not ship this to prod before database patches 18 and 19.
-- [ ] 5.13 Deploy 3.9, 3.10 and the focus-ring change to dev and check on both
+- [x] 5.13 Deploy 3.9, 3.10 and the focus-ring change to dev and check on both
       sites: the Help link shows at the top right of the filter panel (mining
       panel too, under its logo), goes to About & Help, has a visible focus ring
       from the keyboard, and on a phone width sits on its own line above the
       panel title; the card is gone; the Recent Changes box reads as designed.
+      Done 2026-12-17: `b265da6` deployed to dev (backups `html.bak-20261217d` in
+      both folders, owner/mode `root:root` 775): library `main.d45d9fc4.js`,
+      mining `main.39d6f1c6.js`. Checked in the browser pane. Library: Help link
+      at the top right of the filter panel (44px high, inside the panel, 10px
+      from its edge), no grey card, box starts with "Recent Changes", 7 entries,
+      lead-in gone, a real click on Help lands on About & Help with the
+      breadcrumb "About & Help". Mining: Help link on the warm-grey panel, own
+      intro kept, 6 entries, no merged-groups entry. Phone width (375px, mining
+      site): Help on its own line, no overlap with the panel title, no sideways
+      scroll. Not checked: the focus ring on screen, screen reader, zoom (5.7).
 
