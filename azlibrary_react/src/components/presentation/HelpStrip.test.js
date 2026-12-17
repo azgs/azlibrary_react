@@ -19,6 +19,8 @@ test("the strip sits in a grey card like the search panel", () => {
     const nav = screen.getByRole("navigation", { name: "Help" });
     expect(nav).toHaveClass("bg-cool-gray");
     expect(nav).toHaveClass("rounded");
+    // clear of the Apply / Clear filters buttons above it
+    expect(nav).toHaveClass("mt-3");
 });
 
 test("every help-strip target is a section id on the About page", () => {
