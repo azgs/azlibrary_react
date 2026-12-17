@@ -78,6 +78,13 @@ label {
     outline: 3px solid #1e5288;
     outline-offset: -3px;
 }
+/* The theme's own focus style for .btn is a faint 25% glow, too weak to count as
+   a focus indicator, so this button gets the same strong ring as the answers.
+   :focus-visible keeps it off for mouse clicks, as the theme does. */
+.about-toggle-all .btn:focus-visible {
+    outline: 3px solid #1e5288;
+    outline-offset: 2px;
+}
 .about-acc-icon {
     margin-left: 1rem;
     font-size: 1.5rem;
@@ -94,8 +101,41 @@ label {
     }
 }
 
-/* One line of help links under the search panel. */
-.help-strip a {
-    display: inline-block;
-    padding: 0.25rem 0;
+/* Help link in the corner of the filter panel. */
+.help-corner {
+    position: absolute;
+    top: 0.4rem;
+    right: 0.6rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.35rem;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.help-corner:hover {
+    background-color: rgba(0, 0, 0, 0.06);
+}
+.help-corner:focus-visible {
+    outline: 3px solid #1e5288;
+    outline-offset: -3px;
+}
+.help-corner svg {
+    width: 24px;
+    height: 24px;
+    fill: currentColor;
+    flex: none;
+}
+/* On a phone the centered panel title would run under the link, so it takes its own line. */
+@media (max-width: 575.98px) {
+    .help-corner {
+        position: static;
+        display: flex;
+        margin: -0.25rem 0 0.25rem auto;
+        width: fit-content;
+    }
 }

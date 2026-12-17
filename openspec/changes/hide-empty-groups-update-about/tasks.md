@@ -76,13 +76,28 @@
 - [x] 3.7 Hash-change fix: a hash typed while the About page is already open now
       opens that answer and focuses its heading (`About.js`, two tests).
       Done 2026-12-17, not committed.
-- [x] 3.8 Make the help role clear (design D12): ribbon item renamed "About & Help",
+- [x] 3.8 Make the help role clear (design D12; the strip described here was replaced by
+      the corner Help link, see 3.10): ribbon item renamed "About & Help",
       breadcrumb likewise, new `HelpStrip` under the search panel on the main
       page (`HelpStrip.js`, `Home.js`, `Layout.js`, `Style.css`), tests in
       `HelpStrip.test.js` and `Layout.test.js`. Done 2026-12-17: 39 tests pass in 4
       suites. Not committed, not on dev. The test run was very slow that day (one
       suite took ten minutes; Box sync and virus scanning were busy) but nothing
       failed.
+
+- [x] 3.9 Recent Changes box (design D13): removed the library lead-in sentence,
+      added the About & Help entry (both sites) and the merged-groups entry
+      (library only), in `Layout.js` with new tests in `Layout.test.js`, then tightened the wording
+      (option A: five search entries became four), then added an
+      accessibility entry at the user's request: 7 entries on the library, 6 on
+      mining. Check its wording again after 5.7. Done 2026-12-17. Not committed, not on dev. Open
+      question for the user: shorten the mining site's two-paragraph intro too?
+
+- [x] 3.10 Replace the help strip with a corner Help link (design D12, revised):
+      new `HelpLink.js` in the filter panel (`Search.js`, `Style.css`), removed
+      `HelpStrip.js`, its test and its use in `Home.js`, Recent Changes wording
+      updated, spec scenarios revised. Done 2026-12-17 on the branch; not
+      committed, not on dev. Dev still shows the grey card until 5.13.
 
 ## 4. Keep the list honest
 
@@ -149,7 +164,11 @@
       or `consolidate-collection-groups` until 5.2 to 5.4 pass on dev.**
 - [ ] 5.6 Production order: API alias change, then database patches 18 and 19,
       then this change. The About text must not be live before both patches.
-- [ ] 5.7 Re-check the new layout on dev after deploy (deployed 2026-12-16, see 5.8): tab through the page with
+- [ ] 5.7 (2026-12-17: the "Open all answers" button had only the theme's faint
+      25% focus glow, so it now has the same 3px azurite ring as the answer
+      buttons, for keyboard focus only; in `Style.css`, not yet deployed or seen on
+      screen. Links use the browser's default ring, unverified.)
+      Re-check the new layout on dev after deploy (deployed 2026-12-16, see 5.8): tab through the page with
       the keyboard only (focus ring visible on each accordion button and jump
       link, Enter and Space open an answer, a `#download` link opens its answer),
       read it once with a screen reader, and zoom the browser to 200% and 400%.
@@ -209,4 +228,13 @@
       16px below the Apply and Clear filters buttons on the library main page
       (screenshot looked at) and on the mining site (measured), with the card
       colors unchanged. Still open: 5.7.
+- [ ] 5.12 Deploy 3.9 and the focus-ring change (5.7 note) to dev and check: the
+      library box starts with Recent Changes and lists the two new entries; the
+      mining box keeps its intro and shows the shared entry only; both can still
+      be dismissed. Do not ship this to prod before database patches 18 and 19.
+- [ ] 5.13 Deploy 3.9, 3.10 and the focus-ring change to dev and check on both
+      sites: the Help link shows at the top right of the filter panel (mining
+      panel too, under its logo), goes to About & Help, has a visible focus ring
+      from the keyboard, and on a phone width sits on its own line above the
+      panel title; the card is gone; the Recent Changes box reads as designed.
 

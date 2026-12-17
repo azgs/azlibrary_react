@@ -15,11 +15,17 @@ const Layout = () => {
     // both boxes below: the two sites run the same form, so two hand-kept
     // copies of this list would only drift apart.
     const searchChanges = <>
-        <li>The search bar at the top of the form now searches titles, keywords, authors and abstracts together, and orders results by how closely they match. It previously searched titles only, so a word that appears in an abstract or an author's name will now find the collection that holds it.</li>
-        <li>A new switch under the search bar, <i>Include document text in this search</i>, extends that search into the text of the documents themselves. It is off by default. Bear in mind that many older documents are scanned images, and their text cannot be searched.</li>
-        <li>The separate <i>Full-Text Search</i> box has been removed. The search bar and the new switch together cover what it did.</li>
-        <li>The <i>Title</i> field has moved into the expanded filter options, alongside Author, Keyword and Series.</li>
-        <li>Pressing <b>Enter</b> in any search field now runs the search. It previously did nothing at all, so <i>Apply filters</i> was the only way to submit the form.</li>
+        <li>The search bar now searches titles, keywords, authors and abstracts together, and ranks results by how closely they match. It used to search titles only.</li>
+        <li>A new switch, <i>Include document text in this search</i>, extends the search into the documents themselves. It is off by default, and many older documents are scanned images whose text cannot be searched.</li>
+        <li>The <i>Full-Text Search</i> box is gone, since the switch covers it, and the <i>Title</i> field has moved into the expanded filter options.</li>
+        <li>Pressing <b>Enter</b> in any search field now runs the search.</li>
+        <li><i>About</i> is now <i>About &amp; Help</i>, with a list of sections, collection cards and collapsible answers. A <i>Help</i> link in the corner of the search form takes you there.</li>
+        <li>The new <i>About &amp; Help</i> page and <i>Help</i> link are designed to work from the keyboard and with screen readers, and do not rely on color alone to show information.</li>
+    </>;
+
+    // Only the library site has collection groups to explain.
+    const libraryChanges = <>
+        <li>Small collection groups have been merged, for example Contributed Maps and Miscellaneous Maps now sit under <i>Arizona Geological Survey - Contributed Reports</i>, and empty groups no longer appear in the <i>Collection</i> menu.</li>
     </>;
 
     return (
@@ -74,11 +80,10 @@ const Layout = () => {
 
                 {"azlibrary" === process.env.REACT_APP_SITE &&
                 <div className="alert alert-annc alert-dismissible fade show text-left  rounded py-4" role="alert" style={{ "background-color": "#ffe5d0" }}>
-                    The AZGS Library website is the replacement for the AZGS Document Repository. This site is still under development. Please contact <a className="alert-link" href="mailto:azgs-info@arizona.edu">azgs-info@arizona.edu</a> for additional information and support. All AZGS publications can also be accessed from the <a className="alert-link" href="https://repository.arizona.edu/handle/10150/628301" target="_blank" rel="noopener noreferrer" >University of Arizona Campus Repository</a>.
-                    <p></p>
                     <b>Recent Changes</b>
                     <ul>
                         {searchChanges}
+                        {libraryChanges}
                     </ul>
                     <button type="button" className="close" data-dismiss="alert" aria-label="Close">
                         <span aria-hidden="true">&times;</span>

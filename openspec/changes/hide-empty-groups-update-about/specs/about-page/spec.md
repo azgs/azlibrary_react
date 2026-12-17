@@ -74,7 +74,7 @@ The page SHALL give a visitor a way to reach a section directly, SHALL show each
 
 ### Requirement: The site SHALL make clear that the About page also holds help and the FAQ
 
-The page reached from the top navigation SHALL be named for everything it holds, "About & Help", and the main page SHALL point visitors who are stuck to the answers on it, so that the page is not found only by those who already know to look under About.
+The page reached from the top navigation SHALL be named for everything it holds, "About & Help", and the filter panel on the main page SHALL carry a visible Help link to it, so that the page is not found only by those who already know to look under About.
 
 #### Scenario: The ribbon names the page for what it holds
 - **WHEN** the top navigation is rendered on either site
@@ -82,11 +82,12 @@ The page reached from the top navigation SHALL be named for everything it holds,
 
 #### Scenario: The main page points to help
 - **WHEN** the main page is shown on either site
-- **THEN** a labelled "Help" navigation under the search panel links to the answers on finding something, slow downloads and permalinks, and to the whole page
+- **THEN** the filter panel has a link in its corner whose visible text is "Help" and that leads to the About & Help page
+- **AND** the icon beside the word is decorative, so the word is the link's name
 
-#### Scenario: The help links reach their answers
-- **WHEN** a visitor follows one of those links
-- **THEN** the About & Help page opens with that answer already open and keyboard focus on its heading
+#### Scenario: A link to an answer opens it
+- **WHEN** a visitor follows a link to the About & Help page that names one of its answers (for example `/about/#download`)
+- **THEN** the page opens with that answer already open and keyboard focus on its heading
 
 ## MODIFIED Requirements
 

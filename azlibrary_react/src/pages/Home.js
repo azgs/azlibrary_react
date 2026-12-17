@@ -2,7 +2,6 @@ import { useState, useEffect, useContext } from "react";
 import Search from '../components/container/Search'
 import Breadcrumb from "../components/presentation/Breadcrumb";
 import SearchResults from "../components/presentation/SearchResults"
-import HelpStrip from "../components/presentation/HelpStrip"
 import Paging from '../components/container/Paging'
 import azgsApi from "../components/container/AzgsApi";
 import SearchMap from "../components/container/SearchMap"
@@ -237,7 +236,6 @@ export default function Home() {
 		{/* Search */}
 		<div className="col-12">
 		  <Search resultCount={results ? results.collectionCount : 0} searchUrl={searchUrl} searchParams={apiSearchParams} setSearchParams={setApiSearchParams} onFormSubmit={onFormSubmit} />
-		  <HelpStrip />
 		</div>
 
 		{/* API Error */}

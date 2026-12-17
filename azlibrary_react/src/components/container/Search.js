@@ -3,6 +3,7 @@ import SelectCollectionGroup from './SelectCollectionGroup'
 import SelectMineCollection from './SelectMineCollection'
 import miningLogo from '../../assets/images/mining_red.svg'
 import SelectFileType from "./SelectFileType";
+import HelpLink from "../presentation/HelpLink";
 
 export default function Search({ resultCount, searchUrl, searchParams, setSearchParams, onFormSubmit}) {
 
@@ -36,7 +37,9 @@ export default function Search({ resultCount, searchUrl, searchParams, setSearch
 
     return (
         <div>
-            <div className={("ADMM" === process.env.REACT_APP_SITE ? "bg-warm-gray" : "bg-cool-gray") + " rounded mb-4 p-3 shadow"}>
+            <div className={("ADMM" === process.env.REACT_APP_SITE ? "bg-warm-gray" : "bg-cool-gray") + " rounded mb-4 p-3 shadow position-relative"}>
+
+                <HelpLink />
 
                 {"ADMM" === process.env.REACT_APP_SITE &&
                     <>
