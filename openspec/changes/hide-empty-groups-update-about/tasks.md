@@ -169,7 +169,20 @@
       typing it into the address bar) scrolls and focuses the heading without
       opening it, because the page reads the hash once on load. A `hashchange`
       listener would fix it; not done, not asked for.
-- [ ] 5.9 Deploy 3.7 and 3.8 to dev and check: the ribbon reads About & Help on
-      both sites, the strip shows on the main page of both, each strip link opens
-      its answer, and the hash fix works when typing `#download` on the open page.
-
+- [x] 5.9 Deployed 3.7 and 3.8 (`e81dec3`) to dev on 2026-12-17 with the user's
+      go-ahead, the same way as 5.2 and 5.8: fast-forward of the host checkout,
+      library build `main.ec04fdd1.js`, mining build `main.f370ee2f.js`, backups
+      `html.bak-20261217` in both served folders, synced with `sudo rsync -rlt
+      --no-perms --no-owner --no-group` (both folders stayed `root:root` 775).
+      Rollback: `sudo rsync -a --delete html.bak-20261217/ html/` per site, then
+      `git checkout b758b7d` (previous layout state) or `git checkout ddm-dev`.
+      Checked in the browser pane: the ribbon reads About & Help on both sites;
+      the Need help? strip shows on the main page of both with four links; a real
+      click on "Download taking a long time?" opens the About page with that
+      answer open, focus on its heading, and the ribbon and breadcrumb reading
+      About & Help; typing `#permalink` while already on the page opens that
+      answer and focuses it, leaving the earlier one open; `#find` on the mining
+      site opens its answer on arrival; the library dropdown still has the 12
+      groups and the mining site still shows its own collection dropdown.
+      Strip links are 32px high (AA passes; design D12 corrected). Still open:
+      5.7 (focus ring, screen reader, 200% and 400% zoom).
