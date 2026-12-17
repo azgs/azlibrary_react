@@ -73,6 +73,17 @@
       suites, ESLint clean, build compiles; checked at desktop and phone width in
       a local static build, no sideways scrolling).
 
+- [x] 3.7 Hash-change fix: a hash typed while the About page is already open now
+      opens that answer and focuses its heading (`About.js`, two tests).
+      Done 2026-12-17, not committed.
+- [x] 3.8 Make the help role clear (design D12): ribbon item renamed "About & Help",
+      breadcrumb likewise, new `HelpStrip` under the search panel on the main
+      page (`HelpStrip.js`, `Home.js`, `Layout.js`, `Style.css`), tests in
+      `HelpStrip.test.js` and `Layout.test.js`. Done 2026-12-17: 39 tests pass in 4
+      suites. Not committed, not on dev. The test run was very slow that day (one
+      suite took ten minutes; Box sync and virus scanning were busy) but nothing
+      failed.
+
 ## 4. Keep the list honest
 
 - [x] 4.1 Add a short comment above the collections list saying which database
@@ -158,3 +169,7 @@
       typing it into the address bar) scrolls and focuses the heading without
       opening it, because the page reads the hash once on load. A `hashchange`
       listener would fix it; not done, not asked for.
+- [ ] 5.9 Deploy 3.7 and 3.8 to dev and check: the ribbon reads About & Help on
+      both sites, the strip shows on the main page of both, each strip link opens
+      its answer, and the hash fix works when typing `#download` on the open page.
+

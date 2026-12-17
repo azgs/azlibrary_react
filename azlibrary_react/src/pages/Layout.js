@@ -49,7 +49,7 @@ const Layout = () => {
                             </li>
 
                             <li className={["/about", "/about/"].includes(pathname) ? "nav-item active" : "nav-item"}>
-                                <Link className="nav-link" to="/about/">About</Link>
+                                <Link className="nav-link" to="/about/">About &amp; Help</Link>
                             </li>
 
                             <li className={pathname === "/contact" ? "nav-item active" : "nav-item"}>

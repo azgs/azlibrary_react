@@ -72,3 +72,43 @@ The page SHALL give a visitor a way to reach a section directly, SHALL show each
 - **WHEN** a collection has a status
 - **THEN** the status is written out as text, and color only reinforces it
 
+### Requirement: The site SHALL make clear that the About page also holds help and the FAQ
+
+The page reached from the top navigation SHALL be named for everything it holds, "About & Help", and the main page SHALL point visitors who are stuck to the answers on it, so that the page is not found only by those who already know to look under About.
+
+#### Scenario: The ribbon names the page for what it holds
+- **WHEN** the top navigation is rendered on either site
+- **THEN** the entry that leads to the About page reads "About & Help", and the page's breadcrumb uses the same name
+
+#### Scenario: The main page points to help
+- **WHEN** the main page is shown on either site
+- **THEN** a labelled "Help" navigation under the search panel links to the answers on finding something, slow downloads and permalinks, and to the whole page
+
+#### Scenario: The help links reach their answers
+- **WHEN** a visitor follows one of those links
+- **THEN** the About & Help page opens with that answer already open and keyboard focus on its heading
+
+## MODIFIED Requirements
+
+### Requirement: The About link SHALL lead to a page on this site
+
+The About & Help entry in the top navigation SHALL route to an About page within the
+application, rendered inside the shared layout so that it carries the same
+header, navigation and footer as every other page. It SHALL NOT navigate away
+to an external destination, and it SHALL show the same active state as the
+other in-site navigation entries when that page is open.
+
+#### Scenario: Following the About link
+- **WHEN** a visitor clicks About & Help (the About link) in the top navigation
+- **THEN** the About page opens within the site, in the same tab
+- **AND** the site header, navigation and footer are present
+
+#### Scenario: Active state
+- **GIVEN** the visitor is on the About page
+- **WHEN** the navigation is rendered
+- **THEN** the About & Help entry is marked active, as Home and Contact are on their own pages
+
+#### Scenario: The repository is still reachable
+- **WHEN** a visitor looks for the source code
+- **THEN** the About page links to the project's repository
+

@@ -225,3 +225,23 @@ test("status is written out as text, never conveyed by colour alone", () => {
         expect(badge.parentElement.textContent.trim()).toMatch(/^Status:\s+\S+/);
     }
 });
+
+test("a hash change on the open page opens that answer and focuses its heading", () => {
+    const { act } = renderAbout(undefined);
+    expect(document.querySelector("#permalink button")).toHaveAttribute("aria-expanded", "false");
+    act(() => {
+        window.location.hash = "#permalink";
+        window.dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+    expect(document.querySelector("#permalink button")).toHaveAttribute("aria-expanded", "true");
+    expect(document.activeElement).toBe(document.getElementById("permalink"));
+    window.location.hash = "";
+});
+
+test("arriving with a hash already in the address opens that answer", () => {
+    window.location.hash = "#find";
+    renderAbout(undefined);
+    expect(document.querySelector("#find button")).toHaveAttribute("aria-expanded", "true");
+    expect(document.querySelector("#account button")).toHaveAttribute("aria-expanded", "false");
+    window.location.hash = "";
+});

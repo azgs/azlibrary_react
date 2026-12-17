@@ -93,3 +93,9 @@ label {
         display: none;
     }
 }
+
+/* One line of help links under the search panel. */
+.help-strip a {
+    display: inline-block;
+    padding: 0.25rem 0;
+}

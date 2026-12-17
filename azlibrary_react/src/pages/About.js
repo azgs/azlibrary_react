@@ -201,6 +201,21 @@ const About = () => {
         pendingFocus.current = id;
         setFocusTick(t => t + 1);
     };
+    // A hash typed into the address bar, or followed from a link, while this page
+    // is already open does not reload it, so listen for it and treat it like a
+    // jump-list click.
+    useEffect(() => {
+        const onHashChange = () => {
+            const id = window.location.hash.slice(1);
+            if (!id) return;
+            if (ACCORDION_IDS.includes(id)) setOpen(prev => new Set(prev).add(id));
+            pendingFocus.current = id;
+            setFocusTick(t => t + 1);
+        };
+        window.addEventListener("hashchange", onHashChange);
+        return () => window.removeEventListener("hashchange", onHashChange);
+    }, []);
+
     useEffect(() => {
         const id = pendingFocus.current;
         if (!id) return;
@@ -213,7 +228,7 @@ const About = () => {
     }, [open, focusTick]);
 
     return <div className="container">
-        <Breadcrumb page="About" />
+        <Breadcrumb page="About &amp; Help" />
 
         <h1>About {siteName}</h1>
 
