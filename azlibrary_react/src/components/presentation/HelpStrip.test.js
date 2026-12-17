@@ -14,6 +14,13 @@ test("the help strip links to the three common answers and the whole page", () =
     expect(screen.getByRole("link", { name: "All About & Help" })).toHaveAttribute("href", "/about/");
 });
 
+test("the strip sits in a grey card like the search panel", () => {
+    render(<MemoryRouter><HelpStrip /></MemoryRouter>);
+    const nav = screen.getByRole("navigation", { name: "Help" });
+    expect(nav).toHaveClass("bg-cool-gray");
+    expect(nav).toHaveClass("rounded");
+});
+
 test("every help-strip target is a section id on the About page", () => {
     // Reads the page source rather than rendering it, so the ids cannot drift apart.
     const fs = require("fs");
