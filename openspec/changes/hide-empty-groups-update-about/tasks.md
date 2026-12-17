@@ -164,7 +164,7 @@
       or `consolidate-collection-groups` until 5.2 to 5.4 pass on dev.**
 - [ ] 5.6 Production order: API alias change, then database patches 18 and 19,
       then this change. The About text must not be live before both patches.
-- [ ] 5.7 (2026-12-17: the "Open all answers" button had only the theme's faint
+- [x] 5.7 (CLOSED 2026-12-17 with the screen-reader pass NOT done, see the last note; 2026-12-17: the "Open all answers" button had only the theme's faint
       25% focus glow, so it now has the same 3px azurite ring as the answer
       buttons, for keyboard focus only; in `Style.css`, not yet deployed or seen on
       screen. Links use the browser's default ring, unverified.)
@@ -172,6 +172,16 @@
       the keyboard only (focus ring visible on each accordion button and jump
       link, Enter and Space open an answer, a `#download` link opens its answer),
       read it once with a screen reader, and zoom the browser to 200% and 400%.
+      Progress 2026-12-17, on dev build `b265da6` (reported by the user at a real
+      browser, not measured by me): keyboard focus ring "looks good" and zoom is
+      "good" (the 200%/400% pass).
+      Screen reader: NOT DONE. The user has no screen reader available and chose
+      on 2026-12-17 to treat that part as unfulfillable, so this task is closed
+      without it. Consequence, kept on purpose: nothing may claim the page was
+      tested with a screen reader or is WCAG-conformant. The Recent Changes entry
+      stays worded "designed to work from the keyboard and with screen readers",
+      and design D11's "Not checked: screen reader" stands. Reopen this if a
+      screen-reader pass becomes possible or if an accessibility review is asked for.
 - [x] 5.8 Redeployed the layout pass (`b758b7d`) to dev on 2026-12-16 with the
       user's go-ahead, the same way as 5.2: fast-forward of the host checkout,
       library build `main.80e1a29f.js`, mining build `main.6745d206.js`, backups
